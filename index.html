@@ -1,61 +1,108 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>加密终端 · 概念预览</title>
 <style>
-
-* { box-sizing: border-box; }
-:root {
-    color-scheme: dark;
-    color: #eceef4;
-    background: #101318;
-    font: 15px/1.55 "Microsoft YaHei", system-ui, sans-serif;
-    --muted: #a7b0c0;
-    --line: #303844;
-    --panel: #181e26;
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:dark}
+body{margin:0}.light{color-scheme:light}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{max-width:1330px;margin:auto;padding:25px 32px 36px}
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:700}
+.brandmark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--accent);color:var(--badge-ink);font-family:system-ui;border-radius:5px;font-size:12px}
+.scope{font-size:12px;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}
+nav a{padding:5px 0}nav a:first-child{color:var(--ink);box-shadow:inset 0 -1px var(--accent)}
+nav a:hover{color:var(--accent)}
+h1,h2,h3,p,figure,dl{margin:0}
+h1{font-size:clamp(27px,3.3vw,40px);letter-spacing:-.045em;line-height:1.2}
+h2{font-size:17px;line-height:1.35}h3{font-size:14px}
+.lead{margin:24px 0 19px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.lead p{margin-top:7px;font-size:13px;color:var(--muted)}
+.meta,.muted,figcaption{color:var(--muted);font-size:12px}
+.mono,time,.num{font-family:"Cascadia Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+.accent{color:var(--accent)}.down{color:var(--down)}
+.panel{background:var(--panel);border:1px solid var(--line);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 17px;border-bottom:1px solid var(--line)}
+.body{padding:16px 17px}
+.list{margin:0;padding:0;list-style:none}
+.list>li{padding:11px 0;border-bottom:1px solid var(--line)}.list>li:last-child{border-bottom:0}
+.list p{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{font-size:11px;color:var(--accent);padding:3px 7px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.chart-box{padding:12px 17px 10px}
+.chart{position:relative;margin:8px 38px 28px 4px;min-height:185px;background:
+ repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);overflow:visible}
+.plot-fill,.plot-line{pointer-events:none;position:absolute;inset:0}
+.plot-fill{background:linear-gradient(color-mix(in srgb,var(--accent) 23%,transparent),transparent)}
+.plot-line{background:var(--series,var(--accent))}
+.candle{position:absolute;width:2px;background:var(--candle-color);transform:translateX(-50%)}
+.candle i{position:absolute;left:50%;width:min(13px,2.8vw);transform:translateX(-50%);background:var(--candle-color);min-height:3px}
+.chart-event{position:absolute;font-size:11px;color:var(--accent);border-left:1px dashed var(--accent);padding-left:5px;height:82%;top:5%}
+.chart-y{position:absolute;left:100%;margin-left:7px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateY(-50%)}
+.chart-x{position:absolute;top:100%;margin-top:6px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:5px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--accent)}
+.small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.small-grid>div{padding:13px 16px;border-right:1px solid var(--line)}
+.small-grid>div:last-child{border-right:0}
+.small-grid dt{color:var(--muted);font-size:11px}.small-grid dd{margin:3px 0 0;font-size:21px;font-weight:700}
+footer{margin-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){
+ .shell{padding:15px 14px 25px}.brandbar{flex-wrap:wrap;gap:10px}.brandbar nav{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap}
+ .lead{align-items:flex-start;flex-direction:column;margin:20px 0 16px}
+ .panel-head,.body{padding:12px}.small-grid>div{padding:9px}.small-grid dd{font-size:16px}
+ .chart-box{padding:10px 12px 7px}.chart{min-height:160px;margin-right:32px}th,td{padding:7px 6px}
 }
-body { margin: 0; }
-main { max-width: 1040px; margin: 0 auto; padding: 48px 32px; }
-header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.scope { color: var(--accent); font-size: 14px; margin: 0 0 9px; }
-h1 { font-size: clamp(28px,5vw,44px); letter-spacing: -.03em; margin: 0; line-height: 1.2; }
-.subtitle { color: var(--muted); margin: 10px 0 0; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 22px 0; }
-.cards article, section { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 20px; }
-.cards p { color: var(--muted); margin: 0; font-size: 13px; }
-.cards strong { display: block; color: var(--accent); font-size: 23px; margin: 6px 0 4px; }
-h2 { margin: 0 0 13px; font-size: 19px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-size: 13px; font-weight: 500; }
-tbody tr:last-child td { border-bottom: 0; }
-td:first-child { font-variant-numeric: tabular-nums; }
-td:last-child { color: var(--accent); }
-@media (max-width: 640px) {
-    main { padding: 25px 15px; }
-    section, .cards article { padding: 12px; }
-    .cards { gap: 10px; }
-    th, td { padding: 7px 5px; }
-    .cards strong { font-size: 18px; }
-}
 
-:root { --accent: #9a9bf5; }
+
+.chart-h{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
+
+
+:root{--paper:#0f1824;--panel:#142130;--ink:#e7effa;--muted:#9aadc3;--line:#2a3c50;--accent:#56d1bc;--badge-ink:#102329;--down:#ffa89a}
+.crypto-top{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(250px,1fr);gap:13px}
+.crypto-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.38fr);gap:13px;margin-top:13px}
+.crypto-top .chart{min-height:188px}.crypto-kpi{border-bottom:1px solid var(--line)}
+.riskbar{height:7px;margin:9px 0 13px;background:#23394a;border-radius:5px;overflow:hidden}
+.riskbar i{display:block;background:var(--accent);height:100%}.riskrow{display:flex;justify-content:space-between;gap:7px;font-size:12px}
+.flags{margin-top:13px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:790px){.crypto-top,.crypto-bottom{grid-template-columns:1fr}.crypto-top .chart{min-height:150px}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<p class="scope">概念预览 · 虚构数据 · 仅供公开技术参考</p>
-<h1>加密终端</h1>
-<p class="subtitle">交易操作审计工作区</p>
-</header>
-<div class="cards"><article><p>演示对象</p><strong>DEMO-X</strong><p>虚构标的</p></article><article><p>当前状态</p><strong>已核对</strong><p>示例操作</p></article></div>
-<section aria-labelledby="demo-title">
-<h2 id="demo-title">虚构案例记录</h2>
-<table><thead><tr><th scope="col">时间</th><th scope="col">虚构操作</th><th scope="col">状态</th></tr></thead><tbody><tr><td>10:00</td><td>收到示例操作记录</td><td>已记录</td></tr><tr><td>10:02</td><td>补充示例状态</td><td>待核对</td></tr><tr><td>10:05</td><td>完成示例记录核对</td><td>已核对</td></tr></tbody></table>
+<div class="shell">
+<header class="brandbar"><a class="brand" href="#main"><i class="brandmark" aria-hidden="true">量</i>加密终端</a><nav aria-label="工作区导航"><a href="#equity">账户净值</a><a href="#risk">风险概览</a><a href="#audit">事件审计</a></nav><span class="scope">概念预览 · 虚构数据</span></header>
+<main id="main">
+<div class="lead"><div><h1>加密终端驾驶舱</h1><p>查看账户曲线、仓位与事件审计。</p></div><span class="mono meta">演示账户 DEMO-X</span></div>
+<div class="crypto-top">
+<section class="panel" id="equity" aria-labelledby="equity-title">
+ <div class="panel-head"><h2 id="equity-title">账户净值与对照</h2><span class="pill">合成序列</span></div>
+ <div class="crypto-kpi"><dl class="small-grid"><div><dt>模拟净值</dt><dd class="num">103.42</dd></div><div><dt>对照值</dt><dd class="num">101.12</dd></div><div><dt>样例回撤</dt><dd class="num">−0.20%</dd></div></dl></div>
+ <figure class="chart-box"><div class="chart" role="img" aria-label="虚构序列对比"><i class="plot-fill" style="clip-path:polygon(0.000% 80.357%,7.692% 83.929%,15.385% 76.786%,23.077% 70.536%,30.769% 73.929%,38.462% 56.786%,46.154% 59.286%,53.846% 49.821%,61.538% 42.500%,69.231% 45.893%,76.923% 33.571%,84.615% 26.429%,92.308% 29.464%,100.000% 19.286%,100.000% 100.000%,0.000% 100.000%)"></i><i class="plot-line" style="--series:#56d1bc;clip-path:polygon(0.000% 79.857%,7.692% 83.429%,15.385% 76.286%,23.077% 70.036%,30.769% 73.429%,38.462% 56.286%,46.154% 58.786%,53.846% 49.321%,61.538% 42.000%,69.231% 45.393%,76.923% 33.071%,84.615% 25.929%,92.308% 28.964%,100.000% 18.786%,100.000% 19.786%,92.308% 29.964%,84.615% 26.929%,76.923% 34.071%,69.231% 46.393%,61.538% 43.000%,53.846% 50.321%,46.154% 59.786%,38.462% 57.286%,30.769% 74.429%,23.077% 71.036%,15.385% 77.286%,7.692% 84.429%,0.000% 80.857%)"></i><i class="plot-line" style="--series:#a6a9e4;clip-path:polygon(0.000% 79.857%,7.692% 84.857%,15.385% 81.821%,23.077% 84.321%,30.769% 79.143%,38.462% 74.857%,46.154% 79.857%,53.846% 73.429%,61.538% 72.000%,69.231% 75.750%,76.923% 65.214%,84.615% 65.929%,92.308% 60.393%,100.000% 59.857%,100.000% 60.857%,92.308% 61.393%,84.615% 66.929%,76.923% 66.214%,69.231% 76.750%,61.538% 73.000%,53.846% 74.429%,46.154% 80.857%,38.462% 75.857%,30.769% 80.143%,23.077% 85.321%,15.385% 82.821%,7.692% 85.857%,0.000% 80.857%)"></i><i class="chart-h" style="top:8.9%"></i><span class="chart-y" style="top:8.9%">104</span><i class="chart-h" style="top:35.7%"></i><span class="chart-y" style="top:35.7%">102.5</span><i class="chart-h" style="top:62.5%"></i><span class="chart-y" style="top:62.5%">101</span><i class="chart-h" style="top:89.3%"></i><span class="chart-y" style="top:89.3%">99.5</span><span class="chart-x" style="left:2%">样例日 01</span><span class="chart-x" style="left:50%">样例日 07</span><span class="chart-x" style="left:95%">样例日 14</span></div><figcaption class="legend"><span><i class="dot" style="background:#56d1bc"></i>模拟账户</span><span><i class="dot" style="background:#a6a9e4"></i>对照序列</span></figcaption></figure>
 </section>
+<aside class="panel" id="risk" aria-labelledby="risk-title">
+ <div class="panel-head"><h2 id="risk-title">仓位与风险概览</h2><span class="pill">模拟状态</span></div>
+ <div class="body">
+  <div class="riskrow"><span>现货敞口</span><strong class="num">36%</strong></div><div class="riskbar" aria-hidden="true"><i style="width:36%"></i></div>
+  <div class="riskrow"><span>合约敞口</span><strong class="num">15%</strong></div><div class="riskbar" aria-hidden="true"><i style="width:15%"></i></div>
+  <div class="riskrow"><span>可用份额</span><strong class="num">49%</strong></div><div class="riskbar" aria-hidden="true"><i style="width:49%"></i></div>
+  <p class="flags">账户状态和仓位仅为界面示例。</p>
+ </div>
+</aside>
+</div>
+<div class="crypto-bottom">
+<section class="panel" aria-labelledby="positions-title"><div class="panel-head"><h2 id="positions-title">持仓快照</h2></div><table class=""><thead><tr><th scope="col">项目</th><th scope="col">仓位</th><th scope="col">状态</th></tr></thead><tbody><tr><td>DEMO-X 现货</td><td>6 单位</td><td>已记录</td></tr><tr><td>DEMO-X 永续</td><td>2 单位</td><td>已核对</td></tr><tr><td>模拟可用资金</td><td>48.6 单位</td><td>已更新</td></tr></tbody></table></section>
+<section class="panel" id="audit" aria-labelledby="audit-title"><div class="panel-head"><h2 id="audit-title">事件审计</h2><span class="meta">虚构记录</span></div><table class=""><thead><tr><th scope="col">时间</th><th scope="col">模拟回报</th><th scope="col">记录状态</th></tr></thead><tbody><tr><td>14:05</td><td>收到样例委托</td><td>已记录</td></tr><tr><td>14:10</td><td>收到样例成交回报</td><td>待核对</td></tr><tr><td>14:14</td><td>成交与账本记录核对</td><td>已核对</td></tr></tbody></table></section>
+</div>
 </main>
+<footer>仅供公开技术参考 · 图表与案例均为合成数据</footer>
+</div>
 </body>
 </html>
