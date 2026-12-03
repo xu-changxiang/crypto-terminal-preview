@@ -1,25 +1,19 @@
 # 加密终端 · 概念预览
 
 > [!NOTE]
-> **仅供公开技术参考。合成演示中的图表、记录和案例均为虚构数据。运行截图中的敏感区域已遮盖。**
+> **仅供公开技术参考。图表、委托和事件均为虚构数据。账户、策略和内部信息已遮盖。**
 >
-> **For public technical reference. Sensitive regions in runtime captures are masked, and the separate walkthrough uses synthetic data.**
+> **Concept preview for public technical reference. Charts, orders, and events use synthetic data.**
 
-## 项目构想
+## 工作区预览
 
-以实际交易驾驶舱的账户曲线、持仓和风险状态为参考，展示一处可结合账户表现、仓位与事件记录进行核对的工作区。
+![加密终端工作区合成数据预览](preview.png)
 
-## 运行界面截图
+界面沿用实机的顶部指标、左侧导航和中间驾驶舱。保留净值对照、风险视图、持仓账本、虚构委托及事件流。
 
-取自当前加密终端代码以本地只读方式运行的界面。画面保留驾驶舱、持仓账本和事件流的位置，账户数值、仓位与委托明细已遮盖。
+下载仓库后，用浏览器打开 [工作区预览](index.html)。可切换「净值与对照 / 风险曲线」，并从侧栏跳转查看账本和委托记录。
 
-![加密终端运行界面脱敏截图](running-preview.png)
+## 实机布局参考
 
-## 合成数据演示
-
-![加密终端工作区概念预览](preview.png)
-
-上方可对照两条合成净值曲线和仓位示意，下方可查看一组模拟持仓与委托、成交的审计轨迹。
-
-下载后可在浏览器打开 [静态工作区](index.html)。
+布局参考取自当前代码以本地只读方式运行的界面。 [查看脱敏后的布局截图](running-preview.png)
 
